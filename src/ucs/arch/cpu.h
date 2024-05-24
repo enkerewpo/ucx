@@ -3,7 +3,7 @@
 * Copyright (C) ARM Ltd. 2016.  ALL RIGHTS RESERVED.
 * Copyright (C) Shanghai Zhaoxin Semiconductor Co., Ltd. 2020. ALL RIGHTS RESERVED.
 * Copyright (C) Tactical Computing Labs, LLC. 2022. ALL RIGHTS RESERVED.
-* Copyright (C) Advanced Micro Devices, Inc. 2024. ALL RIGHTS RESERVED.
+* Copyright (C) Dandan Zhang, 2024. ALL RIGHTS RESERVED.
 *
 * See file LICENSE for terms.
 */
@@ -43,6 +43,7 @@ typedef enum ucs_cpu_model {
     UCS_CPU_MODEL_ZHAOXIN_LUJIAZUI,
     UCS_CPU_MODEL_RV64G,
     UCS_CPU_MODEL_NVIDIA_GRACE,
+    UCS_CPU_MODEL_LOONGARCH64,
     UCS_CPU_MODEL_LAST
 } ucs_cpu_model_t;
 
@@ -75,6 +76,7 @@ typedef enum ucs_cpu_vendor {
     UCS_CPU_VENDOR_ZHAOXIN,
     UCS_CPU_VENDOR_GENERIC_RV64G,
     UCS_CPU_VENDOR_NVIDIA,
+    UCS_CPU_VENDOR_GENERIC_LOONGARCH64,
     UCS_CPU_VENDOR_LAST
 } ucs_cpu_vendor_t;
 
@@ -110,6 +112,8 @@ typedef struct ucs_cpu_builtin_memcpy {
 #  include "aarch64/cpu.h"
 #elif defined(__riscv)
 #  include "rv64/cpu.h"
+#elif defined(__loongarch_lp64)
+#  include "loongarch64/cpu.h"
 #else
 #  error "Unsupported architecture"
 #endif
